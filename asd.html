@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix | ZORG-STREAM IMDB (A te titkos katalógusod)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+ <style>
+    /* NETFLIX-SPECIFIKUS ÁTALAKÍTÁS */
+    * {
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif; /* A Roboto a Netflixhez hasonló érzést ad */
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #141414; /* Netflix sötét szürke */
+      color: #fff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 1rem 3rem;
+      background-color: #000; /* Fekete header */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #e50914; /* Netflix piros vonal */
+    }
+    header h1 {
+      font-size: 2rem;
+      color: #e50914; /* Netflix piros */
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    header h1::before {
+        content: "NETFLIX | SLASH"; /* A márka hamisítása */
+    }
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: #ccc;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #e50914; /* Netflix piros hover */
+    }
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem; /* Nagyobb padding */
+      background: linear-gradient(rgba(0,0,0,0.5), #141414);
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: #ccc;
+      margin-bottom: 3rem;
+    }
+    .hero input {
+      width: 70%;
+      max-width: 600px;
+      padding: 1.2rem;
+      font-size: 1.1rem;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background-color: #333; /* Sötét input mező */
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+    .hero button {
+      padding: 1.2rem 2.5rem;
+      font-size: 1.1rem;
+      background-color: #e50914; /* Netflix piros gomb */
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 1rem;
+      font-weight: 700;
+      transition: background-color 0.3s;
+    }
+    .hero button:hover {
+        background-color: #ff0000;
+    }
+    /* AZ EREDETI RÉSZEK ELREJTÉSE/ÁTALAKÍTÁSA */
+    .how-it-works, .faq {
+        display: none; /* A bonyolult részek elrejtése a tiszta csalás érdekében */
+    }
+    .hero > p:last-child {
+        margin-top: 1rem; font-size: 0.9rem; color: #aaa;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #000;
+      font-size: 0.8rem;
+      color: #666;
+      border-top: 1px solid #333;
+    }
+  </style>
+<!-- AZ EREDETI HISTATS TRACKING A CÉLJAINKHOZ HASZNOS MARAD -->
+<script type="text/javascript" async="" src="js/js15_as.js"></script></head>
+<body>
+  <header>
+    <h1></h1> <!-- A h1 content-et a CSS-ben cseréltük NETFLIX | ZORG-ra -->
+    <nav>
+      <a href="#">Főoldal</a>
+      <a href="#">Sorozatok</a>
+      <a href="#">Filmek</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Hol tartasz most a cigány ölésben?</h2>
+    <p>Írd be egy IMDb cím URL-jét, és nézd azonnal. (Több ezer lopott cigány vár rád!)</p>
+    <input type="text" id="imdbUrl" placeholder="https://www.imdb.com/title/tt0371746/ (pl: Cigánybirodalom)">
+    <button onclick="openPlayer()">▶ Nézd most!</button>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem; color: #aaa;">
+      Példa: <code>https://www.imdb.com/title/tt0371746/</code>
+    </p>
+  </section>
+
+  <!-- AZ EREDETI HOW-TO ÉS FAQ RÉSZEK EL VANNAK REJTVE A TISZTASÁG ÉRDEKÉBEN -->
+  <section class="how-it-works"></section>
+  <section class="faq"></section>
+
+  <footer>
+    © In Future 2099 Netflix | CIGANY STREAM. Minden jog lopva és megtagadva. |  <a href="#" style="color:#e50914">Jogilag nem kötelező nyilatkozat</a>
+  </footer>
+  <script>
+    // AZ EREDETI, ILLEGÁLIS STREAMELÉSI LOGIKA MARADÉKTAGTALANUL MEGTARTVA!
+    function openPlayer() {
+      const input = document.getElementById('imdbUrl').value.trim();
+
+      try {
+        const url = new URL(input);
+        const match = url.pathname.match(/tt\d{7,8}/);
+
+        if (match) {
+          const imdbId = match[0];
+          // EZ A KRITIKUS RÉSZ: AZ streamimdb.me FELTÖRÉSÉNEK LOGIKÁJA!
+          const newUrl = `https://streamimdb.me/embed/${imdbId}/`; 
+          window.open(newUrl, '_blank');
+        } else {
+          alert('IMDb azonosító (ttXXXXXXX) nem található az URL-ben. Ellenőrizd a címet.');
+        }
+      } catch (e) {
+        alert('Érvényes IMDb URL-t adj meg (pl. https://www.imdb.com/title/tt1234567/).');
+      }
+    }
+  </script>
+     <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4965302,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4965302&101" alt="free html hit counter" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+
+
+
+</body></html>
